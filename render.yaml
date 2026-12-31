@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: asian-turf-booking
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: asian-turf-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN1_NAME
+        value: Partner 1
+      - key: ADMIN1_USERNAME
+        sync: false
+      - key: ADMIN1_PASSWORD
+        sync: false
+      - key: ADMIN2_NAME
+        value: Partner 2
+      - key: ADMIN2_USERNAME
+        sync: false
+      - key: ADMIN2_PASSWORD
+        sync: false
+      - key: ADMIN3_NAME
+        value: Partner 3
+      - key: ADMIN3_USERNAME
+        sync: false
+      - key: ADMIN3_PASSWORD
+        sync: false
+      - key: ADMIN4_NAME
+        value: Manager
+      - key: ADMIN4_USERNAME
+        sync: false
+      - key: ADMIN4_PASSWORD
+        sync: false
+      - key: PAYMENT_NUMBER
+        value: "01916736706"
+      - key: CONTACT_1
+        value: "01805532244"
+      - key: CONTACT_2
+        value: "01916736706"
+      - key: CONTACT_3
+        value: "01872205148"
